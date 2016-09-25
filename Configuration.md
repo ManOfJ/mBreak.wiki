@@ -1,89 +1,58 @@
+## Modのコンフィグ説明
 
-##### このModのコンフィグで設定可能な項目は以下の通りです
-  - [採掘速度の乗数](#ms)
-  - [連鎖破壊](#cd)
-  - [松明の自動設置](#atp)
-  - 廃止となった項目
-    - [採掘高速化のトグルキー](#tmsm)
-    - [連鎖破壊のトグルキー](#tcd)
-    - [松明自動設置のトグルキー](#tatp)
+
+### コンフィグの変更方法
+- [ タイトル画面から Mods ] -> [ 一覧から mBreak を選択 ] -> [ Config ボタンを押下 ]
+- [ ゲームメニュー ( ゲーム中 ESC ) の Mod Options... を選択 ] -> [ ]一覧から mBreak を選択 ] -> [ Config ボタンを押下 ]
+
+
+#### このModのコンフィグで設定可能な項目は以下の通りです
+
+- [採掘速度](#mining_speed)
+- [採掘速度変更の有効/無効](#mining_speed_enabled)
+- [連鎖破壊の有効/無効](#chain_destruction)
+- [松明自動設置の有効/無効](#torch_placement)
+- [松明が設置されるサイド](#placement_side)
+
 
 --------
-
-#### <a name="ms"> 採掘速度の乗数 / Mining speed multiplier
-  [採掘速度の高速化機能](Function#msm)の速度を指定する  
+##### <a name="mining_speed"> 採掘速度
+  [採掘速度の変更機能](Function#mining_speed)の速度を指定する( N倍速 )  
   コンフィグファイル上の名前は mining_speedmult  
-  0 から 100 の間で指定が可能で､初期値は 2.5  
-  この値を 0 にすると[ハーベスト判定](Function#hvst)が真の場合にブロックを採掘できなくなる  
-  `バージョン 1.10.2-1 で追加`  
-  オプションで [mBreak] 高速採掘 に割り当てたキーを押下するごとにこの機能の有効､無効が切り替わる  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
+  1 から 100 までの浮動小数点数が指定可能で､初期値は 2.5  
+  [切り替えキー](Function#toggle_mining_speed)を押下するごとにこの機能の有効/無効が切り替わる
+
 
 --------
+##### <a name="mining_speed_enabled"> 採掘速度変更
+  [採掘速度の変更機能](Function#mining_speed)の有効/無効を指定する  
+  コンフィグファイル上の名前は mining_speedmult_enable  
+  false ( 無効 ) か true ( 有効 ) のどちらかを指定可能で､初期値は true  
+  [切り替えキー](Function#toggle_mining_speed)を押下するごとにこの項目が切り替わる
 
-#### <a name="ms"> 連鎖破壊 / Chain destruction
-  [ブロックの連鎖破壊機能](Fucntion#cd)の有効/無効を指定する  
+
+--------
+##### <a name="chain_destruction"> 連鎖破壊
+  [ブロックの連鎖破壊機能](Fucntion#chain_destruction)の有効/無効を指定する  
   コンフィグファイル上の名前は chain_destruction  
   false ( 無効 ) か true ( 有効 ) のどちらかを指定可能で､初期値は true  
-  `バージョン 1.10.2-1 で追加`  
-  オプションで [mBreak] 連鎖破壊 に割り当てたキーを押下するごとにこの機能の有効､無効が切り替わる  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
+  [切り替えキー](Function#toggle_chain_destruction)を押下するごとにこの項目が切り替わる
+
 
 --------
-
-#### <a name="ms"> 松明の自動設置 / Auto torch placement
-  [松明の自動設置機能](Fucntion#atp)の有効/無効を指定する  
+##### <a name="torch_placement"> 松明の自動設置
+  [松明の自動設置機能](Fucntion#torch_placement)の有効/無効を指定する  
   コンフィグファイル上の名前は torch_auto_placement  
   false ( 無効 ) か true ( 有効 ) のどちらかを指定可能で､初期値は true  
-  `バージョン 1.10.2-1 で追加`  
-  オプションで [mBreak] 松明自動設置 に割り当てたキーを押下するごとにこの機能の有効､無効が切り替わる  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
+  [切り替えキー](Function#toggle_torch_placement)を押下するごとにこの項目が切り替わる
+
 
 --------
+##### <a name="placement_side"> 松明を設置するサイド
+  [松明の自動設置機能](Fucntion#torch_placement)で設置されるサイド( 左/右 )を指定する  
+  コンフィグファイル上の名前は torch_placement_side  
+  left か right のどちらかを指定可能で､初期値は left  
+  [切り替えキー](Function#toggle_placement_side)を押下するごとにこの項目が切り替わる
 
-`※ バージョン 1.10.2-1 で廃止, キー割り当てはゲーム内GUIで行うようになりました`
-#### <a name="ms"> 採掘高速化のトグルキー / Toggle key for multi speed mining
-  ゲーム中､[採掘速度の高速化機能](Function#msm)の有効/無効を切り替えるショートカットキーを指定する
-  コンフィグファイル上の名前は toggle_mining_speedmult  
-  設定方法に関しては[トグルキーの設定](#tglk)を参照  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
-
---------
-
-`※ バージョン 1.10.2-1 で廃止, キー割り当てはゲーム内GUIで行うようになりました`
-#### <a name="ms"> 連鎖破壊のトグルキー / Toggle key for chain destruction
-  ゲーム中､[ブロックの連鎖破壊機能](Function#cd)の有効/無効を切り替えるショートカットキーを指定する
-  コンフィグファイル上の名前は toggle_chain_destruction  
-  設定方法に関しては[トグルキーの設定](#tglk)を参照  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
-
---------
-
-`※ バージョン 1.10.2-1 で廃止, キー割り当てはゲーム内GUIで行うようになりました`
-#### <a name="ms"> 松明自動設置のトグルキー / Toggle key for auto torch placement
-  ゲーム中､[松明の自動設置機能](Function#atp)の有効/無効を切り替えるショートカットキーを指定する
-  コンフィグファイル上の名前は toggle_torch_auto_placement  
-  設定方法に関しては[トグルキーの設定](#tglk)を参照  
-  このショートカットキーで変更した機能の有効/無効状態はゲーム終了時に__保存されない__
-
---------
-
-`※ バージョン 1.10.2-1 で廃止, キー割り当てはゲーム内GUIで行うようになりました`
-#### <a name="tglk"> トグルキーの設定 / Setting the toggle key
-  この項目には複数の値を指定することができる  
-  指定可能な値は [この一覧](http://legacy.lwjgl.org/javadoc/constant-values.html#org.lwjgl.input.Keyboard.KEY_0) のうち Constant Field の値が KEY\_ で始まるものの KEY\_ 以降の文字列 ( KEY_0 であれば 0 ) で､大文字/小文字は問わない  
-  設定された値のうち最初の値がプライマリキーとして扱われ､以降の値はコンビネーションキーとして扱われる  
-    - プライマリキーとはゲームのキーコンフィグ画面に表示されるキー ( スクリーンショットなら F2 )  
-    - コンビネーションキーとはプライマリキーに加えて押下しなければいけないキー ( テキスト貼り付け[ CTRL + V ]の CTRL がこれにあたる )  
-  以下のような設定であれば 左Shift + 左Ctrl + P キーを押下することでトグルが可能となる
-  ```
-  S:toggle_mining_speedmult <
-      p
-      lshift
-      lcontrol
-   >
-  ```
-  ゲーム内コンフィグGUIでの画面
-  ![IMAGE](http://i.imgur.com/T2PIUPQ.png "ConfigGUI")
 
 --------
